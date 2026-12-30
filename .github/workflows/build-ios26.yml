@@ -2,7 +2,7 @@ name: Build K.O.T.A.K iOS Launcher
 
 on:
   push:
-    branches: [ios26-launcher]
+    branches: [main]
     paths:
       - "ios26-launcher/**"
       - ".github/workflows/build-ios26.yml"
