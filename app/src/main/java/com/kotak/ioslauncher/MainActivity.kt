@@ -119,6 +119,7 @@ private fun KotakLauncher(onLaunch: (String) -> Unit) {
         else listOf(Color(0xFF1B2C48), Color(0xFF7188A8), Color(0xFFCBD5E2), Color(0xFF405776))
 
     BoxWithConstraints(Modifier.fillMaxSize()) {
+        val compactScreen = maxHeight < 760.dp
         Box(Modifier.fillMaxSize().background(Brush.linearGradient(background)))
         Box(Modifier.align(Alignment.TopEnd).offset(x = 70.dp, y = 100.dp).size(250.dp)
             .background(Color(0x66DDEBFF), CircleShape).blur(75.dp))
@@ -175,7 +176,7 @@ private fun KotakLauncher(onLaunch: (String) -> Unit) {
                     Text("Favourites", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
                     Text("${page + 1} / ${(userApps.size.coerceAtLeast(1) + 19) / 20}", color = Color.White.copy(.7f), fontSize = 11.sp)
                 }
-                val cellHeight = if (maxHeight < 760.dp) 72.dp else 83.dp
+                val cellHeight = if (compactScreen) 72.dp else 83.dp
                 Column(
                     Modifier.fillMaxWidth().height(cellHeight * 4 + 12.dp)
                         .pointerInput(page, userApps.size) {
